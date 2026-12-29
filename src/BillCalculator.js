@@ -1,3 +1,5 @@
+import { MonthlyBill } from "./MonthlyBill.js"
+
 export class BillCalculator {
 
     calculatePaidUnits(units, freeUnitsLeft) {
@@ -51,6 +53,23 @@ export class BillCalculator {
         }
 
         return { accepted, rejected }
+
+    }
+
+    calculateBill(plan, records) {
+        const { accepted, rejected } = this.separateRecords(plan, records)
+        const usageLines = []
+
+        for (const type of Object.keys(plan.tariffs)) {
+            const tariff = plan.tariffs[type]
+            const recordsOfType = accepted.filter(record => record.type === type)
+            const usage = this.calculateUsage(tariff, recordsOfType)
+
+            usageLines.push({tariff, usage})
+
+        }
+        
+        return new MonthlyBill(plan.name, plan.monthlyFeeInCents, usageLines, rejected)
 
     }
 
