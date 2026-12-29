@@ -33,4 +33,23 @@ export class BillCalculator {
         return null
     }
 
+    separateRecords(plan, records) {
+        const accepted = []
+        const rejected = []
+
+        for (const record of records) {
+
+            const reason = this.findRejectionReason(plan, record)
+
+            if(reason === null) {
+                accepted.push(record)
+            } else {
+                rejected.push({record, reason})
+            }
+        }
+
+        return { accepted, rejected }
+
+    }
+
 }
