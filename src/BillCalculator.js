@@ -6,4 +6,21 @@ export class BillCalculator {
         return units - freeUnitsUsed
     }
 
+    calculateUsage(tariff, records) {
+        let freeUnitsLeft = tariff.includedUnits
+        let usedUnits = 0
+        let paidUnits = 0
+
+        for (const record of records) {
+        const units = tariff.toBillableUnits(record.quantity)
+        const paid = this.calculatePaidUnits(units, freeUnitsLeft)
+
+        usedUnits += units
+        paidUnits += paid
+        freeUnitsLeft -= units - paid
+        }
+
+        return {usedUnits, paidUnits}
+    }
+
 }
