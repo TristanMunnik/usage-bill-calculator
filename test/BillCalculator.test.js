@@ -32,3 +32,11 @@ test('free minutes must be used up over multiple calls', () => {
     assert.equal(usage.paidUnits, 5)
 
 })
+
+test('unknown usage type must be rejected', () => {
+    const calculator = new BillCalculator()
+    const record = new UsageRecord(8,'FAX', 1)
+
+    assert.equal(calculator.findRejectionReason(smartPricePlan, record), 'unknown usage type')
+    
+})

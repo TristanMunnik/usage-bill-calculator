@@ -23,4 +23,14 @@ export class BillCalculator {
         return {usedUnits, paidUnits}
     }
 
+    findRejectionReason(plan, record) {
+        if (!plan.tariffs[record.type]) {
+            return 'unknown usage type'
+        }
+        if (record.quantity < 0) {
+            return 'negative quantity'
+        }
+        return null
+    }
+
 }
