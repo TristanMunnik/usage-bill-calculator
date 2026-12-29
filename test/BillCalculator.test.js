@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import { BillCalculator } from '../src/BillCalculator.js'
 import { UsageRecord } from '../src/UsageRecord.js'
 import { smartPricePlan } from '../src/smartPricePlan.js'
-import { backup } from 'node:sqlite'
 
 test('Only minutes greater than the free ones are paid for', () => {
     const calculator = new BillCalculator()
@@ -31,6 +30,7 @@ test('free minutes must be used up over multiple calls', () => {
 
     assert.equal(usage.usedUnits, 35)
     assert.equal(usage.paidUnits, 5)
+    assert.equal(usage.chargeInCents, 750)
 
 })
 

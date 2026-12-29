@@ -20,7 +20,9 @@ export class BillCalculator {
         freeUnitsLeft -= units - paid
         }
 
-        return {usedUnits, paidUnits}
+        const chargeInCents = paidUnits * tariff.pricePerUnitInCents
+
+        return {usedUnits, paidUnits, chargeInCents}
     }
 
     findRejectionReason(plan, record) {
