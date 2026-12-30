@@ -69,3 +69,4 @@ test('make sure good and bad records are separate', () => {
     assert.equal(result.rejected[0].record, badRecord)
 
 })
+

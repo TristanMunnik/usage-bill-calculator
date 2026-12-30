@@ -6,6 +6,20 @@ export class MonthlyBill {
         this.rejectedRecords = rejectedRecords
     }
 
-    
+    extraUsageInCents() {
+        let total = 0;
+        
+        for (const line of this.usageLines ) {
+            
+            total += line.usage.chargeInCents
+            
+        }
+
+        return total
+    }
+
+    totalInCents() {
+        return this.monthlyFeeInCents + this.extraUsageInCents()
+    }
 
 }
