@@ -4,7 +4,7 @@ import { BillCalculator } from '../src/BillCalculator.js'
 import { sampleRecords } from '../src/sampleRecords.js'
 import { smartPricePlan } from '../src/smartPricePlan.js'
 
-test('the sample records give the bill from the assessment', () => {
+test('sample records give the bill from the assessment', () => {
     
     const bill = new BillCalculator().calculateBill(smartPricePlan, sampleRecords)
 
